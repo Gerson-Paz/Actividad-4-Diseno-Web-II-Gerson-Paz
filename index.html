@@ -1,46 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <link rel="icon" href="data:,">
-  <title>Lista de tareas</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow | Organizador de tareas</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/tema.css">
 </head>
-
 <body>
-  <div class="container">
-    <h1 class="text-center bg-success lead">Mi lista de tareas</h1>
-    <div class="row">
-      <div class="col-sm-4">
-        <!-- new task input -->
-        <div class="form-group">
-          <label for="new-item">Agregar nueva tarea:</label>
-          <input class="form-control" type="text" placeholder="Nueva tarea..." id="new-item" autofocus/>
-        </div>
-        <!-- control buttons -->
-        <div class="row">
-          <div class="col-sm-6">
-            <button class="btn btn-success" id="add">Agregar</button>
-          </div>
-          <div class="col-sm-6 text-right">
-            <button class="btn btn-danger" id="removeAll">Eliminar todas</button>
-          </div>    
-        </div>
-      </div>
-      <!-- list of task -->
-      <div class="col-sm-8 active">
-        <ol id="mylist" class="list-group">
-          <li class="list-group-item active disabled text-center">Mis tareas</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-<script src="lib/jquery-4.1.0.slim.min.js"></script>
-
-<script src="js/procesos.js"></script>
-
+    <header class="cabecera"><div class="contenedor"><h1>TaskFlow</h1><p>Organiza tu tiempo y tus prioridades.</p></div></header>
+    <main class="contenedor distribucion">
+        <section class="panel" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Nueva tarea</h2>
+            <label for="new-item">Nombre de la tarea</label>
+            <input id="new-item" type="text" placeholder="Escribe una tarea...">
+            <button id="add" class="principal">Agregar tarea</button>
+            <button id="removeAll" class="peligro">Eliminar todas</button>
+        </section>
+        <section class="panel" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Mis tareas</h2>
+            <ol id="mylist" class="lista"><li class="disabled">Lista de tareas</li></ol>
+        </section>
+    </main>
+    <footer class="contenedor pie">Proyecto académico · Diseño Web II · ODS 8</footer>
+    <script src="lib/jquery-4.1.0.slim.min.js"></script>
+    <script src="js/procesos.js"></script>
 </body>
-</html> 
+</html>

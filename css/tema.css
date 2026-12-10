@@ -1,0 +1,90 @@
+/* Mejora 1: paleta, tipografía y componentes coherentes con variables CSS. */
+:root {
+    color-scheme: light;
+    --fondo: #f3f5fa; --panel: #fff; --texto: #17233d; --suave: #53627a;
+    --borde: #d9e1ed; --primario: #4340c2; --sobre-primario: #fff;
+    --acento: #eeedff; --verde: #166c46; --rojo: #a8243d; --ambar: #8a4b00;
+    --sombra: 0 5px 20px rgba(28, 40, 72, .06);
+}
+body.oscuro {
+    color-scheme: dark;
+    --fondo: #101725; --panel: #1b2638; --texto: #eef3fc; --suave: #b8c6da;
+    --borde: #3a4960; --primario: #aaa7ff; --sobre-primario: #17152d;
+    --acento: #35315d; --verde: #82dcb1; --rojo: #ff9caf; --ambar: #ffd08a;
+    --sombra: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, sans-serif; }
+.contenedor { width: min(1120px, 92%); margin: 0 auto; }
+.cabecera { background: var(--panel); border-bottom: 1px solid var(--borde); padding: 23px 0; }
+.encabezado, .fila, .marca { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.marca { justify-content: flex-start; }
+.marca-icono { background: var(--primario); color: var(--sobre-primario); width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 27px; font-weight: bold; flex-shrink: 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 26px; letter-spacing: -.7px; }
+h2 { font-size: 19px; margin-bottom: 13px; }
+h3 { font-size: 16px; margin-bottom: 6px; }
+.cabecera p, .suave { color: var(--suave); font-size: 13px; }
+main { padding: 28px 0; }
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 15px; padding: 21px; box-shadow: var(--sombra); min-width: 0; }
+.indicadores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.indicador { border-top: 3px solid var(--primario); }
+.indicador span { display: block; color: var(--suave); font-size: 14px; }
+.indicador strong { display: block; font-size: 32px; line-height: 1.3; }
+.indicador.pendiente { border-top-color: var(--ambar); }
+.indicador.completada { border-top-color: var(--verde); }
+.progreso-panel { margin: 14px 0 22px; padding: 14px 20px; }
+progress { width: 100%; height: 10px; accent-color: var(--primario); display: block; margin-top: 8px; }
+.distribucion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 18px; align-items: start; }
+label { display: block; font-weight: 600; margin: 13px 0 5px; font-size: 13px; }
+.progreso-panel label { margin: 0; }
+input, select, button { font: inherit; }
+input, select { width: 100%; min-height: 42px; border: 1px solid var(--borde); border-radius: 8px; padding: 9px 11px; background: var(--panel); color: var(--texto); }
+input[type="checkbox"] { width: 19px; min-height: 19px; accent-color: var(--primario); flex-shrink: 0; }
+button { cursor: pointer; border: 1px solid transparent; border-radius: 8px; padding: 9px 13px; font-weight: 600; transition: transform .15s, background-color .2s, border-color .2s; }
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--primario); outline-offset: 3px; }
+.principal { background: var(--primario); color: var(--sobre-primario); width: 100%; margin-top: 17px; }
+.secundario { background: var(--acento); color: var(--texto); border-color: var(--borde); }
+.peligro, .btn-danger { background: var(--panel); color: var(--rojo); border-color: var(--borde); }
+#cancelar { width: 100%; margin-top: 8px; }
+#mensaje { font-size: 13px; color: var(--verde); margin-top: 10px; overflow-wrap: anywhere; }
+#mensaje.error { color: var(--rojo); }
+hr { border: 0; border-top: 1px solid var(--borde); margin: 18px 0; }
+.acciones-archivo { display: grid; gap: 8px; margin-top: 12px; }
+.filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lista { padding: 0; margin: 16px 0 0; list-style: none; display: grid; gap: 10px; }
+.tarea, .list-group-item { border: 1px solid var(--borde); border-radius: 10px; padding: 13px; overflow-wrap: anywhere; }
+.tarea { border-left: 4px solid var(--primario); }
+.tarea.alta { border-left-color: var(--rojo); }
+.tarea.media { border-left-color: var(--ambar); }
+.tarea.baja { border-left-color: var(--verde); }
+.tarea-contenido { display: flex; gap: 10px; align-items: flex-start; }
+.tarea-texto { flex: 1; min-width: 0; }
+.nombre-tarea { display: block; font-weight: 650; }
+.detalle-tarea { display: block; color: var(--suave); font-size: 12px; margin-top: 4px; }
+.tarea.hecha .nombre-tarea { text-decoration: line-through; color: var(--suave); }
+.tarea.hecha { background: var(--fondo); }
+.acciones-tarea { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 10px; }
+.acciones-tarea button { font-size: 12px; padding: 6px 10px; }
+.vacio { color: var(--suave); text-align: center; padding: 25px 0 5px; }
+.pie { border-top: 1px solid var(--borde); padding: 18px 0; color: var(--suave); text-align: center; font-size: 12px; }
+.text-right { text-align: right; }
+/* Mejora 2: distribución adaptable a pantallas pequeñas. */
+@media (max-width: 760px) {
+    .distribucion { grid-template-columns: 1fr; }
+    .panel { padding: 16px; }
+    .indicadores { gap: 7px; }
+    .indicador span { font-size: 12px; }
+    .indicador strong { font-size: 25px; }
+}
+@media (max-width: 420px) {
+    .encabezado { align-items: flex-start; flex-wrap: wrap; }
+    .indicadores { grid-template-columns: 1fr; }
+    .indicador { display: flex; align-items: center; justify-content: space-between; }
+    .filtros { grid-template-columns: 1fr; }
+    .lista-panel > .fila { align-items: flex-start; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
