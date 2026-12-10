@@ -88,3 +88,29 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 18px 0; }
     .lista-panel > .fila { align-items: flex-start; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Recursos locales, organización avanzada e impresión. */
+.logo-principal { width: min(270px, 100%); height: auto; display: block; }
+.marca { min-width: 0; }
+.bienvenida { display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--acento); margin-bottom:22px; }
+.bienvenida h2 { font-size:25px; margin-bottom:5px; }
+.bienvenida img { width:min(220px,36%); height:auto; max-height:150px; object-fit:contain; }
+.indicadores { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.indicador.vencida { border-top-color:var(--rojo); }
+textarea { font:inherit; width:100%; padding:10px; border:1px solid var(--borde); border-radius:8px; background:var(--panel); color:var(--texto); resize:vertical; }
+.icono-categoria { width:16px; height:16px; object-fit:contain; vertical-align:middle; margin-right:5px; }
+.oscuro .icono-categoria { background:#fff; border-radius:3px; }
+.vacio img { width:min(160px,65%); height:110px; object-fit:contain; margin-bottom:8px; }
+.descripcion-tarea { white-space:pre-wrap; margin-top:8px; font-size:13px; }
+.sublista { margin-top:10px; padding:10px; background:var(--fondo); border-radius:8px; font-size:12px; }
+.sublista label,.favoritos-filtro { display:flex; align-items:center; gap:8px; font-weight:400; margin:5px 0; }
+.subhecha span { text-decoration:line-through; color:var(--suave); }
+.herramientas { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+.herramientas button { font-size:12px; }
+.tarea.atrasada { border-left-color:var(--rojo); }
+.atrasada .detalle-tarea { color:var(--rojo); }
+.favorita[aria-pressed="true"] { color:var(--ambar); }
+#mensaje:not(:empty) { padding:10px; background:var(--acento); border-radius:8px; }
+@media(max-width:760px) { .indicadores { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:420px) { .indicadores { grid-template-columns:1fr; } .bienvenida img { width:30%; } .logo-principal { width:210px; } }
+@media print { body,body.oscuro { color:#111; background:#fff; } .contenedor { width:100%; } .cabecera button,.bienvenida,.distribucion>section:first-child,.lista-panel>label,.lista-panel>input,.filtros,.herramientas,.acciones-tarea,#removeAll,.pie { display:none!important; } .distribucion { display:block; } .panel,.tarea,.sublista { background:#fff!important; color:#111!important; box-shadow:none; border-color:#bbb; } .detalle-tarea,.suave,.indicador span { color:#333!important; } .tarea { break-inside:avoid; } }

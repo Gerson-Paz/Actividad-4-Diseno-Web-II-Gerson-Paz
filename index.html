@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Organizador personal de tareas y prioridades.">
     <title>TaskFlow | Organizador de tareas</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/tema.css">
 </head>
 <body>
@@ -13,20 +13,20 @@
     <header class="cabecera">
         <div class="contenedor encabezado">
             <div class="marca">
-                <span class="marca-icono" aria-hidden="true">✓</span>
-                <div><h1>TaskFlow</h1><p>Organiza tu tiempo y tus prioridades.</p></div>
+                <h1><img class="logo-principal" src="img/LogTaskFlow.png" alt="TaskFlow"></h1>
             </div>
             <button id="tema" class="secundario" type="button" aria-pressed="false">Modo oscuro</button>
         </div>
     </header>
     <main class="contenedor">
         <section class="resumen" aria-labelledby="titulo-resumen">
-            <h2 id="titulo-resumen">Resumen de productividad</h2>
+            <div class="panel bienvenida"><div><h2 id="titulo-resumen">Organiza tu día</h2><p>Planifica, prioriza y completa tus actividades.</p><p id="saludo-progreso" class="suave"></p></div><img src="img/bienvenida.svg" alt="" width="220" height="150"></div>
+            <h2>Resumen de productividad</h2>
             <div class="indicadores">
                 <article class="panel indicador"><span>Total de tareas</span><strong id="total">0</strong></article>
                 <article class="panel indicador pendiente"><span>Pendientes</span><strong id="pendientes">0</strong></article>
                 <article class="panel indicador completada"><span>Completadas</span><strong id="completadas">0</strong></article>
-            </div>
+            <article class="panel indicador vencida"><span>Vencidas</span><strong id="vencidas">0</strong></article></div>
             <div class="panel progreso-panel">
                 <div class="fila"><label for="progreso">Progreso general</label><strong id="porcentaje">0 %</strong></div>
                 <progress id="progreso" max="100" value="0">0 %</progress>
@@ -39,6 +39,8 @@
                 <form id="formulario" novalidate>
                     <label for="new-item">Nombre de la tarea</label>
                     <input id="new-item" type="text" maxlength="120" required placeholder="Ej.: Preparar mi presentación">
+                    <label for="descripcion">Descripción (opcional)</label><textarea id="descripcion" maxlength="500" rows="3" placeholder="Detalles de la actividad"></textarea>
+                    <label for="subtareas">Subtareas (una por línea, opcional)</label><textarea id="subtareas" maxlength="2000" rows="3" placeholder="Preparar material&#10;Revisar apuntes"></textarea>
                     <label for="categoria">Categoría</label>
                     <select id="categoria"><option>Universidad</option><option>Trabajo</option><option>Personal</option><option>Otra</option></select>
                     <label for="prioridad">Prioridad</label>
@@ -56,6 +58,7 @@
                     <button id="exportarCsv" type="button" class="secundario">Exportar CSV</button>
                     <button id="exportarJson" type="button" class="secundario">Guardar copia JSON</button>
                     <button id="importar" type="button" class="secundario">Importar copia JSON</button>
+                    <button id="imprimir" type="button" class="secundario">Imprimir tareas</button>
                     <input id="archivo" type="file" accept=".json,application/json" hidden>
                 </div>
             </section>
@@ -64,16 +67,18 @@
                 <label for="buscar">Buscar tareas</label>
                 <input id="buscar" type="search" placeholder="Buscar por nombre o categoría...">
                 <div class="filtros">
-                    <div><label for="estado">Estado</label><select id="estado"><option value="todas">Todas</option><option value="pendientes">Pendientes</option><option value="completadas">Completadas</option></select></div>
+                    <div><label for="estado">Estado</label><select id="estado"><option value="todas">Todas</option><option value="pendientes">Pendientes</option><option value="completadas">Completadas</option><option value="vencidas">Vencidas</option></select></div>
                     <div><label for="filtroPrioridad">Prioridad</label><select id="filtroPrioridad"><option value="todas">Todas</option><option>Alta</option><option>Media</option><option>Baja</option></select></div>
                 </div>
-                <p id="vacio" class="vacio" role="status">Todavía no hay tareas.</p>
+                <div class="filtros"><div><label for="orden">Ordenar por</label><select id="orden"><option value="original">Registro</option><option value="nombre">Nombre</option><option value="prioridad">Prioridad</option><option value="fecha">Fecha límite</option></select></div><div><label for="filtroCategoria">Categoría</label><select id="filtroCategoria"><option value="todas">Todas</option><option>Universidad</option><option>Trabajo</option><option>Personal</option><option>Otra</option></select></div></div>
+                <div class="herramientas"><label class="favoritos-filtro"><input type="checkbox" id="soloFavoritos"> Solo favoritas</label><button type="button" class="secundario" id="limpiarCompletadas">Eliminar completadas</button><button type="button" class="secundario" id="deshacer" disabled>Deshacer eliminación</button></div>
+                <div id="vacio" class="vacio" role="status"><img id="imagen-vacio" src="img/sin-tareas.svg" alt=""><p id="texto-vacio">Todavía no hay tareas.</p></div>
                 <ol id="mylist" class="lista" aria-label="Lista de tareas"></ol>
             </section>
         </div>
     </main>
     <footer class="contenedor pie">Proyecto académico · Diseño Web II · ODS 8 · Basado en Simple To-Do List de Ahmed Nouira.</footer>
-    <script src="lib/jquery-4.1.0.slim.min.js"></script>
+    <script src="lib/jquery-4.1.0.min.js"></script>
     <script src="js/procesos.js"></script>
 </body>
 </html>
