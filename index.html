@@ -3,26 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Organizador personal de tareas y prioridades.">
     <title>TaskFlow | Organizador de tareas</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/tema.css">
 </head>
 <body>
-    <header class="cabecera"><div class="contenedor"><h1>TaskFlow</h1><p>Organiza tu tiempo y tus prioridades.</p></div></header>
-    <main class="contenedor distribucion">
-        <section class="panel" aria-labelledby="titulo-formulario">
-            <h2 id="titulo-formulario">Nueva tarea</h2>
-            <label for="new-item">Nombre de la tarea</label>
-            <input id="new-item" type="text" placeholder="Escribe una tarea...">
-            <button id="add" class="principal">Agregar tarea</button>
-            <button id="removeAll" class="peligro">Eliminar todas</button>
+    <!-- Estructura semántica y estilos propios en lugar de Bootstrap. -->
+    <header class="cabecera">
+        <div class="contenedor encabezado">
+            <div class="marca">
+                <span class="marca-icono" aria-hidden="true">✓</span>
+                <div><h1>TaskFlow</h1><p>Organiza tu tiempo y tus prioridades.</p></div>
+            </div>
+            <button id="tema" class="secundario" type="button" aria-pressed="false">Modo oscuro</button>
+        </div>
+    </header>
+    <main class="contenedor">
+        <section class="resumen" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen de productividad</h2>
+            <div class="indicadores">
+                <article class="panel indicador"><span>Total de tareas</span><strong id="total">0</strong></article>
+                <article class="panel indicador pendiente"><span>Pendientes</span><strong id="pendientes">0</strong></article>
+                <article class="panel indicador completada"><span>Completadas</span><strong id="completadas">0</strong></article>
+            </div>
+            <div class="panel progreso-panel">
+                <div class="fila"><label for="progreso">Progreso general</label><strong id="porcentaje">0 %</strong></div>
+                <progress id="progreso" max="100" value="0">0 %</progress>
+            </div>
         </section>
-        <section class="panel" aria-labelledby="titulo-lista">
-            <h2 id="titulo-lista">Mis tareas</h2>
-            <ol id="mylist" class="lista"><li class="disabled">Lista de tareas</li></ol>
-        </section>
+        <div class="distribucion">
+            <section class="panel" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Nueva tarea</h2>
+                <p class="suave">Define qué necesitas hacer y cuándo.</p>
+                <form id="formulario" novalidate>
+                    <label for="new-item">Nombre de la tarea</label>
+                    <input id="new-item" type="text" maxlength="120" required placeholder="Ej.: Preparar mi presentación">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria"><option>Universidad</option><option>Trabajo</option><option>Personal</option><option>Otra</option></select>
+                    <label for="prioridad">Prioridad</label>
+                    <select id="prioridad"><option>Alta</option><option selected>Media</option><option>Baja</option></select>
+                    <label for="fecha">Fecha límite (opcional)</label>
+                    <input id="fecha" type="date">
+                    <button id="add" type="submit" class="principal">Agregar tarea</button>
+                    <button id="cancelar" type="button" class="secundario" hidden>Cancelar edición</button>
+                </form>
+                <p id="mensaje" role="status" aria-live="polite"></p>
+                <hr>
+                <h3>Respaldo y exportación</h3>
+                <p class="suave">Descarga tus tareas o recupera una copia guardada.</p>
+                <div class="acciones-archivo">
+                    <button id="exportarCsv" type="button" class="secundario">Exportar CSV</button>
+                    <button id="exportarJson" type="button" class="secundario">Guardar copia JSON</button>
+                    <button id="importar" type="button" class="secundario">Importar copia JSON</button>
+                    <input id="archivo" type="file" accept=".json,application/json" hidden>
+                </div>
+            </section>
+            <section class="panel lista-panel" aria-labelledby="titulo-lista">
+                <div class="fila"><h2 id="titulo-lista">Mis tareas</h2><button id="removeAll" class="peligro" type="button">Eliminar todas</button></div>
+                <label for="buscar">Buscar tareas</label>
+                <input id="buscar" type="search" placeholder="Buscar por nombre o categoría...">
+                <div class="filtros">
+                    <div><label for="estado">Estado</label><select id="estado"><option value="todas">Todas</option><option value="pendientes">Pendientes</option><option value="completadas">Completadas</option></select></div>
+                    <div><label for="filtroPrioridad">Prioridad</label><select id="filtroPrioridad"><option value="todas">Todas</option><option>Alta</option><option>Media</option><option>Baja</option></select></div>
+                </div>
+                <p id="vacio" class="vacio" role="status">Todavía no hay tareas.</p>
+                <ol id="mylist" class="lista" aria-label="Lista de tareas"></ol>
+            </section>
+        </div>
     </main>
-    <footer class="contenedor pie">Proyecto académico · Diseño Web II · ODS 8</footer>
+    <footer class="contenedor pie">Proyecto académico · Diseño Web II · ODS 8 · Basado en Simple To-Do List de Ahmed Nouira.</footer>
     <script src="lib/jquery-4.1.0.slim.min.js"></script>
     <script src="js/procesos.js"></script>
 </body>

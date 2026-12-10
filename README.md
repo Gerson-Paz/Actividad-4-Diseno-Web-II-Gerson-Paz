@@ -1,14 +1,35 @@
-# simple-todolist
+# TaskFlow — Organizador de tareas
 
-* This app was developped using **HTML**, **Boostrap3**, **JQuery**.
-* This app is deployed in the cloud using _[Ziet Now](https://zeit.co/now)_.
+Actividad 4 de Diseño Web II. Adaptación de [Simple To-Do List](https://github.com/ahmnouira/simple-todolist), creado por Ahmed Nouira (2019), bajo licencia MIT. Se conserva el archivo LICENSE original.
 
-## At instructables
+## Tecnologías
 
-For step by step instructions visit this [link](https://www.instructables.com/id/Deploy-Your-First-To-Do-List-Application/).
+HTML5, CSS3, JavaScript y jQuery 4.1.0 Slim (biblioteca local). VSCodium, Git, Docker y Nginx como herramientas de desarrollo y prueba. No requiere una base de datos ni un backend.
 
-## Overview 
+## Modificaciones por premisa
 
-https://simple-todolist.ahmnouira.now.sh/
+### Traducción
 
-![img](/img/prod.png) 
+Se tradujeron los títulos, etiquetas, botones, mensajes, estados, campos de formulario y textos de ayuda. El nombre TaskFlow es la marca del organizador.
+
+### Visual
+
+- Se sustituyeron contenedores genéricos por `header`, `main`, `section`, `article` y `footer`, con etiquetas asociadas a los campos.
+- Se reemplazó Bootstrap por una hoja propia `css/tema.css`, con variables de color, tipografía, tarjetas y estados de foco.
+- Se incorporaron media queries, transiciones y un modo claro/oscuro.
+
+### Funcional
+
+Se conservan las operaciones de agregar y eliminar tareas. Se añadieron edición, estados de finalización, categorías, prioridades, fechas límite, búsqueda, filtros y un resumen de progreso. Las tareas y el tema se guardan con `localStorage`. El usuario puede exportar todas las tareas a CSV o JSON e importar una copia JSON válida, previa confirmación. Se utilizan selectores, eventos delegados, `.text()`, `.append()`, `.closest()`, `.toggleClass()` y `$.each()` de jQuery. La descarga utiliza `Blob` y la importación utiliza `FileReader`, APIs de JavaScript del navegador.
+
+## Dificultades y soluciones técnicas
+
+El código base registraba manejadores de eliminación dentro del evento de agregar tareas; se trasladaron a eventos delegados únicos. La variante Slim no incluye los efectos de animación de jQuery, por lo que se usan clases y transiciones CSS. La importación valida el formato de los datos, y el CSV escapa comillas y neutraliza fórmulas potenciales. Los datos se muestran con `.text()` para evitar interpretar el texto de una tarea como HTML.
+
+## Ejecución
+
+Abrir `index.html` mediante un servidor web estático, por ejemplo Nginx. Debe existir `lib/jquery-4.1.0.slim.min.js`. Los datos se guardan en el navegador de cada usuario, no se sincronizan entre equipos. Los archivos CSV usan punto y coma como separador y UTF-8; al importarlos en Calc, seleccionar esas opciones. El JSON permite trasladar las tareas entre navegadores.
+
+## Eje transversal y ODS 8
+
+La aplicación apoya la organización de actividades académicas y laborales, la planificación de prioridades y el seguimiento de objetivos. La exportación de datos facilita la adaptabilidad digital y reduce la necesidad de volver a introducir información en otras herramientas. Esto se relaciona con la productividad y el trabajo decente del ODS 8, sin implicar que el software por sí solo garantice esos resultados.
