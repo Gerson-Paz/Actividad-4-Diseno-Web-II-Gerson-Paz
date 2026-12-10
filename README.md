@@ -1,39 +1,127 @@
-# TaskFlow — Organizador de tareas
 
-Actividad 4 de Diseño Web II. Adaptación de [Simple To-Do List](https://github.com/ahmnouira/simple-todolist), creado por Ahmed Nouira (2019), bajo licencia MIT. Se conserva el archivo LICENSE original.
+# TaskFlow - Organizador de tareas
 
-## Tecnologías
+![TaskFlow](img/LogTaskFlow.png)
 
-HTML5, CSS3, JavaScript y jQuery 4.1.0 completa (biblioteca local). VSCodium, Git, Docker y Nginx como herramientas de desarrollo y prueba. No requiere una base de datos ni un backend.
+**Estudiante:** Gerson Miguel Paz Pantoja  
+**Materia:** Diseño Web II  
+**Docente:** Ing. Jared López  
+**Universidad:** UPDS - Santa Cruz  
+**Actividad:** 4
 
-## Modificaciones por premisa
+## Descripción del proyecto
 
-### Traducción
+Para esta actividad elegí Simple To-Do List, un proyecto bastante sencillo que originalmente permitía agregar y eliminar tareas utilizando jQuery.
 
-Se tradujeron los títulos, etiquetas, botones, mensajes, estados, campos de formulario y textos de ayuda. El nombre TaskFlow es la marca del organizador.
+Mi idea fue aprovechar esta base para crear una aplicación más completa que permita organizar actividades personales, académicas y laborales. Decidí llamarla TaskFlow y diseñar un logo propio para darle una identidad diferente al proyecto.
 
-### Visual
+Proyecto original: https://github.com/ahmnouira/simple-todolist
 
-- Se sustituyeron contenedores genéricos por `header`, `main`, `section`, `article` y `footer`, con etiquetas asociadas a los campos.
-- Se reemplazó Bootstrap por una hoja propia `css/tema.css`, con variables de color, tipografía, tarjetas y estados de foco.
-- Se incorporaron media queries, transiciones y un modo claro/oscuro.
+Autor original: Ahmed Nouira (licencia MIT).
 
-### Funcional
+## Tecnologías utilizadas
 
-Se conservan las operaciones de agregar y eliminar tareas. Se añadieron edición, estados de finalización, categorías, prioridades, fechas límite, búsqueda, filtros y un resumen de progreso. Las tareas y el tema se guardan con `localStorage`. El usuario puede exportar todas las tareas a CSV o JSON e importar una copia JSON válida, previa confirmación. Se utilizan selectores, eventos delegados, `.text()`, `.append()`, `.closest()`, `.toggleClass()` y `$.each()` de jQuery. La descarga utiliza `Blob` y la importación utiliza `FileReader`, APIs de JavaScript del navegador.
+- HTML5 y CSS3.
+- JavaScript.
+- jQuery 4.1.0 (versión completa y local).
+- localStorage y JSON.
+- VSCodium.
+- Git y GitHub.
+- Docker y Nginx.
 
-## Dificultades y soluciones técnicas
+## Modificaciones realizadas
 
-El código base registraba manejadores de eliminación dentro del evento de agregar tareas; se trasladaron a eventos delegados únicos. La variante Slim no incluye los efectos de animación de jQuery; esta revisión usa la versión completa local, con slideDown, slideUp, fadeIn, animate y stop. La importación valida el formato de los datos, y el CSV escapa comillas y neutraliza fórmulas potenciales. Los datos se muestran con `.text()` para evitar interpretar el texto de una tarea como HTML.
+### Traducción al español
 
-## Ejecución
+Traduje toda la interfaz del proyecto, incluyendo los botones, titulos, campos del formulario y mensajes. También procuré que los textos de las nuevas funcionalidades fueran claros y fáciles de entender.
 
-Abrir `index.html` mediante un servidor web estático, por ejemplo Nginx. Debe existir `lib/jquery-4.1.0.min.js`. Los datos se guardan en el navegador de cada usuario, no se sincronizan entre equipos. Los archivos CSV usan punto y coma como separador y UTF-8; al importarlos en Calc, seleccionar esas opciones. El JSON permite trasladar las tareas entre navegadores.
+### Modificaciones en HTML y CSS
 
-## Eje transversal y ODS 8
+Reorganicé la estructura de la página utilizando etiquetas semánticas como header, main, section, article y footer.
 
-La aplicación apoya la organización de actividades académicas y laborales, la planificación de prioridades y el seguimiento de objetivos. La exportación de datos facilita la adaptabilidad digital y reduce la necesidad de volver a introducir información en otras herramientas. Esto se relaciona con la productividad y el trabajo decente del ODS 8, sin implicar que el software por sí solo garantice esos resultados.
+Eliminé la dependencia de Bootstrap y creé mi propia hoja de estilos. Utilicé variables CSS para manejar los colores, lo que también me facilitó implementar el modo oscuro.
 
-## Segunda modernización
+Además, agregué un diseño adaptable a diferentes pantallas, transiciones, un logo propio e imágenes e iconos locales para que la página no dependa de recursos externos.
 
-Logo personalizado del estudiante (`img/LogTaskFlow.png`), favicon y recursos SVG locales. Ilustraciones e iconos: registrar sus autores y enlaces originales según los archivos descargados (por ejemplo, unDraw y Lucide si se usaron esas fuentes). Se añadieron descripción, subtareas, favoritos, filtro por categoría, vencimientos, ordenamiento, eliminación de completadas, deshacer la última eliminación durante la sesión e impresión de la lista filtrada. El CSV incluye los campos nuevos; JSON mantiene compatibilidad con respaldos anteriores. Se conserva la misma clave de almacenamiento. Las subtareas se controlan independientemente de la tarea principal. No se requiere conexión a Internet para ejecutar el sitio con los recursos locales instalados.
+### Modificaciones en JavaScript y jQuery
+
+Conservé las funciones principales del proyecto original y agregué las siguientes mejoras:
+
+- Edición de tareas.
+- Categorías, prioridades y fechas límite.
+- Descripciones y subtareas.
+- Tareas favoritas, completadas y vencidas.
+- Buscador, filtros y ordenamiento.
+- Contadores y barra de progreso.
+- Confirmación antes de eliminar.
+- Opción para deshacer la última eliminación.
+- Almacenamiento de tareas y del tema visual con localStorage.
+- Exportación de tareas a CSV y JSON.
+- Importación de respaldos JSON.
+- Impresión de tareas.
+
+Para realizar estas modificaciones utilicé varios métodos de jQuery vistos en clases, como .append(), .text(), .on(), .closest(), .toggleClass() y $.each().
+
+También incorporé animaciones con slideDown(), slideUp(), fadeIn() y animate() para mejorar la interacción con la página.
+
+## Dificultades encontradas
+
+Al revisar el código original noté que los eventos de eliminación se registraban cada vez que se agregaba una tarea. Para corregir esto utilicé eventos delegados.
+
+Otra dificultad fue que la versión Slim de jQuery no permitía utilizar los métodos de animación que necesitaba, por lo que decidí utilizar la versión completa.
+
+Para guardar las tareas utilicé localStorage junto con JSON. También investigué el uso de Blob y FileReader para poder exportar e importar archivos desde el navegador.
+
+## Ejecución del proyecto
+
+El proyecto se puede ejecutar utilizando un servidor web estático. En mi caso utilicé Docker y Nginx en MiniOS.
+
+Dirección local:
+
+http://localhost:8080/p1/
+
+No requiere una base de datos ni conexión a internet una vez que todos los archivos se encuentran instalados, ya que tanto jQuery como las imágenes están almacenados localmente.
+
+## Evidencias
+
+### Antes
+
+![Proyecto original](evidencias/01-original.png)
+
+### Después
+
+![TaskFlow](evidencias/02-taskflow.png)
+
+### Modo oscuro
+
+![Modo oscuro](evidencias/04-modo-oscuro.png)
+
+### Diseño responsive
+
+![Responsive](evidencias/05-responsive.png)
+
+### Exportación de tareas a CSV
+
+![Exportación CSV](evidencias/08-exportacion-csv.png)
+
+### Respaldo de tareas en JSON
+
+![Respaldo JSON](evidencias/09-respaldo-json.png)
+
+### Consola del navegador
+
+![Consola](evidencias/10-consola.png)
+
+## Relación con el ODS 8
+
+TaskFlow busca ayudar a las personas a organizar mejor sus actividades, administrar su tiempo y llevar un seguimiento de sus tareas. De esta manera se relaciona con la productividad y el aprovechamiento de herramientas digitales.
+
+## Créditos
+
+- Proyecto original: Ahmed Nouira.
+- Logo de TaskFlow: diseño propio.
+- Ilustraciones: https://undraw.co/
+- Iconos: https://lucide.dev/
+- Material de referencia: Bloque 2 de Diseño Web II.
+
+Se conserva la licencia MIT del proyecto original.
